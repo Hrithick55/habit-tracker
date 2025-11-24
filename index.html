@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Today's Habit</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col relative p-4">
+  <!-- Date -->
+  <div class="text-center mb-2">
+    <span class="text-lg font-semibold">Sun, 1 Wednesday 2025</span>
+  </div>
+
+  <!-- Greeting -->
+  <div class="text-center mb-6">
+    <span class="text-4xl text-gray-700 font-medium">Hello Susy!</span>
+  </div>
+
+  <!-- Styled progress box -->
+  <div class="bg-red-600 rounded-xl shadow-lg p-4 max-w-md mx-auto mb-6 flex items-center space-x-4 text-white">
+    <i class="fas fa-calendar-alt text-3xl"></i>
+    <div class="flex-grow">
+      <div class="flex justify-between mb-1 font-semibold">
+        <span id="progress-text">0 of 0 habits completed</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="w-full bg-red-400 rounded-full h-4 overflow-hidden">
+        <div id="progress-bar" class="bg-red-900 h-4 rounded-full transition-all duration-300" style="width: 0%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Box container for heading and list -->
+  <div class="bg-white rounded-xl shadow-lg p-6 max-w-md mx-auto w-full">
+    <h1 class="text-2xl font-semibold mb-6 border-b pb-2 flex justify-between items-center">
+      <span>Today's Habit</span>
+      <div class="space-x-2">
+        <button id="select-all-btn" aria-label="Select all habits" class="px-3 py-1 bg-green-500 hover:bg-green-600 text-white rounded-md text-sm">Select All</button>
+        <button id="unselect-all-btn" aria-label="Unselect all habits" class="px-3 py-1 bg-gray-300 hover:bg-gray-400 rounded-md text-sm">Unselect All</button>
+      </div>
+    </h1>
+    <ul id="habit-list" class="space-y-3 relative">
+      <li draggable="true" data-id="1" class="bg-gray-100 rounded-md flex justify-between items-center px-4 py-3 relative">
+        <label class="flex items-center space-x-3 cursor-pointer flex-grow">
+          <input type="checkbox" checked class="form-checkbox h-6 w-6 text-green-500" aria-label="Completed Meditating" />
+          <span class="text-gray-600 text-base select-none ml-2 habit-text">Meditating</span>
+        </label>
+        <button
+          aria-label="More options for Meditating"
+          class="text-gray-500 text-xl leading-none relative more-options-btn"
+          aria-haspopup="true"
+          aria-expanded="false"
+        >
+          <i class="fas fa-ellipsis-v"></i>
+        </button>
+        <div class="dropdown-menu hidden flex flex-col right-10 top-10 shadow-md">
+          <button class="px-4 py-2 hover:bg-gray-100 edit-btn text-left text-gray-700">Edit</button>
+          <button class="px-4 py-2 hover:bg-gray-100 delete-btn text-left text-red-600 font-semibold">Delete</button>
+        </div>
+      </li>
+      <li draggable="true" data-id="2" class="bg-gray-100 rounded-md flex justify-between items-center px-4 py-3 relative">
+        <label class="flex items-center space-x-3 cursor-pointer flex-grow">
+          <input type="checkbox" checked class="form-checkbox h-6 w-6 text-green-500" aria-label="Completed Read Philosophy" />
+          <span class="text-gray-600 text-base select-none ml-2 habit-text">Read Philosophy</span>
+        </label>
+        <button
+          aria-label="More options for Read Philosophy"
+          class="text-gray-500 text-xl leading-none relative more-options-btn"
+          aria-haspopup="true"
+          aria-expanded="false"
+        >
+          <i class="fas fa-ellipsis-v"></i>
+        </button>
+        <div class="dropdown-menu hidden flex flex-col right-10 top-10 shadow-md">
+          <button class="px-4 py-2 hover:bg-gray-100 edit-btn text-left text-gray-700">Edit</button>
+          <button class="px-4 py-2 hover:bg-gray-100 delete-btn text-left text-red-600 font-semibold">Delete</button>
+        </div>
+      </li>
+      <li draggable="true" data-id="3" class="bg-gray-50 rounded-md flex justify-between items-center px-4 py-3 relative">
+        <label class="flex items-center space-x-3 cursor-pointer flex-grow">
+          <input type="checkbox" class="form-checkbox h-6 w-6 text-green-900" aria-label="Not completed Journaling" />
+          <span class="text-gray-900 text-base select-none ml-2 habit-text">Journaling</span>
+        </label>
+        <button
+          aria-label="More options for Journaling"
+          class="text-gray-500 text-xl leading-none relative more-options-btn"
+          aria-haspopup="true"
+          aria-expanded="false"
+        >
+          <i class="fas fa-ellipsis-v"></i>
+        </button>
+        <div class="dropdown-menu hidden flex flex-col right-10 top-10 shadow-md">
+          <button class="px-4 py-2 hover:bg-gray-100 edit-btn text-left text-gray-700">Edit</button>
+          <button class="px-4 py-2 hover:bg-gray-100 delete-btn text-left text-red-600 font-semibold">Delete</button>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Add Habit Modal -->
+  <div id="add-habit-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-md p-6 w-80 max-w-full mx-4">
+      <h2 class="text-lg font-semibold mb-4">Add New Habit</h2>
+      <input id="new-habit-input" type="text" placeholder="Enter habit name" class="border border-gray-300 rounded-md px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-green-500" />
+      <div class="mt-4 flex justify-end space-x-2">
+        <button id="cancel-add-btn" class="px-4 py-2 rounded-md bg-gray-300 hover:bg-gray-400">Cancel</button>
+        <button id="confirm-add-btn" class="px-4 py-2 rounded-md bg-green-500 hover:bg-green-600 text-white">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Habit Button -->
+  <button
+    aria-label="Add new habit"
+    id="add-habit-btn"
+    class="fixed bottom-12 right-6 bg-green-400 hover:bg-green-500 active:bg-green-600 rounded-full w-20 h-20 flex justify-center items-center shadow-lg shadow-green-300/70"
+  >
+    <i class="fas fa-plus text-white text-5xl leading-none"></i>
+  </button>
+<script src="script.js"></script>
+
+</body>
+</html>
